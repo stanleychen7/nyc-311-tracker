@@ -13,7 +13,7 @@ import gspread
 
 TABS = {
     "Districts": "select * from dashboard_districts order by problem, council_district",
-    "Months": "select * from dashboard_months order by problem, area, month",
+    "Quarters": "select * from dashboard_quarters order by problem, area, quarter_start",
 }
 
 

@@ -43,5 +43,5 @@ models:
   - name: dashboard_districts
     description: The Districts tab in Google Sheets. Feeds the map and ranking.
 
-  - name: dashboard_months
-    description: The Months tab in Google Sheets. Feeds the trend chart.
+  - name: dashboard_quarters
+    description: The Quarters tab in Google Sheets. Feeds the line graph.
