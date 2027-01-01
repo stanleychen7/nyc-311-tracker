@@ -1,0 +1,7 @@
+# No secrets here: DuckDB is a local file.
+tracker:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: tracker.duckdb

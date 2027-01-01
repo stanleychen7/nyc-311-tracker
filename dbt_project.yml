@@ -1,0 +1,10 @@
+name: tracker
+version: "1.0"
+profile: tracker
+model-paths: ["models"]
+test-paths: ["tests"]
+flags:
+  send_anonymous_usage_stats: false
+models:
+  tracker:
+    +materialized: table

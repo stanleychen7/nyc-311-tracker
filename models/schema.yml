@@ -1,0 +1,21 @@
+sources:
+  - name: city
+    schema: main
+    tables:
+      - name: raw_requests
+        description: Requests exactly as the city published them.
+
+models:
+  - name: clean_requests
+    description: One row per request, cleaned and labelled.
+    columns:
+      - name: unique_key
+        data_tests: [unique, not_null]
+      - name: opened_at
+        data_tests: [not_null]
+      - name: problem
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Heat and hot water", "Missed trash", "Damaged tree", "Rodent"]
