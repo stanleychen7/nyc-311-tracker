@@ -60,6 +60,6 @@ select
     round(city_pct_on_time, 1) as city_pct_on_time,
     round(pct_on_time - city_pct_on_time, 1) as points_vs_city,
     round(pct_this_year - pct_last_year, 1) as points_vs_last_year,
-    -- Small districts can look slow by chance, so they need 100 requests.
-    requests >= 100 and pct_on_time <= city_pct_on_time - 10 as is_slow
+    requests >= {{ var('slow_min_requests') }}
+        and pct_on_time <= city_pct_on_time - {{ var('slow_points') }} as is_slow
 from compared

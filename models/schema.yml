@@ -37,3 +37,9 @@ models:
     description: >
       One row per problem and council district for the latest 12 measured months,
       compared with the city and with the same months a year earlier.
+
+  - name: dashboard_districts
+    description: The Districts tab in Google Sheets. Feeds the map and ranking.
+
+  - name: dashboard_months
+    description: The Months tab in Google Sheets. Feeds the trend chart.

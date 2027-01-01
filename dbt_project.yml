@@ -6,6 +6,10 @@ test-paths: ["tests"]
 seed-paths: ["seeds"]
 flags:
   send_anonymous_usage_stats: false
+# What counts as a slow district. Change these, then rerun dbt build.
+vars:
+  slow_points: 10         # points below the city's on-time share
+  slow_min_requests: 100  # smaller districts can look slow by chance
 models:
   tracker:
     +materialized: table

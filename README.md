@@ -66,7 +66,8 @@ project's choice, not city targets. Change them in `seeds/problem_limits.csv`.
 - Work orders count as closed. Counting them as not closed changes 2 of the 10
   slowest districts for damaged trees.
 - A district is called slow if it is at least 10 points below the city's share
-  over the latest 12 measured months and has at least 100 requests.
+  over the latest 12 measured months and has at least 100 requests. Both numbers
+  are settings in `dbt_project.yml`.
 
 ## Limits
 
