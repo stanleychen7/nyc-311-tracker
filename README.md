@@ -3,8 +3,8 @@
 Which New York council districts wait longest for the city to close a complaint?
 
 This project follows four kinds of 311 request: heat and hot water, missed trash,
-damaged trees and rodents. It is in progress. The pull and cleaning steps work;
-the measures, dashboard and daily refresh come next.
+damaged trees and rodents. It is in progress. The pull, cleaning and
+measuring steps work; the dashboard and daily refresh come next.
 
 ## Run it
 
@@ -27,7 +27,9 @@ free NYC Open Data app token.
    [311 data](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9/about_data),
    then checks the row count against the city's own total.
 2. `models/clean_requests.sql` standardizes names and labels rows that should be left out.
-3. The data tests stop the run if something looks wrong.
+3. `models/measured_requests.sql` decides which requests count and whether each was on time.
+   `district_month.sql` and `district_summary.sql` add them up.
+4. The data tests stop the run if something looks wrong.
 
 ## Cleaning rules
 
@@ -45,6 +47,26 @@ Two more situations are labelled but kept:
 
 - **Duplicates.** Someone had already reported the same problem.
 - **Work orders.** Parks closed the request by scheduling the work, not finishing it.
+
+## How slow is measured
+
+The measure is the share of requests closed on time. The time limits are this
+project's choice, not city targets. Change them in `seeds/problem_limits.csv`.
+
+| Problem | On time means closed within |
+| --- | --- |
+| Heat and hot water | 3 days |
+| Missed trash | 3 days |
+| Damaged tree | 7 days |
+| Rodent | 14 days |
+
+- Requests still open count as late.
+- A month is measured only once its last request is 30 days old.
+- Duplicates are left out, so one building with many callers does not dominate.
+- Work orders count as closed. Counting them as not closed changes 2 of the 10
+  slowest districts for damaged trees.
+- A district is called slow if it is at least 10 points below the city's share
+  over the latest 12 measured months and has at least 100 requests.
 
 ## Limits
 
