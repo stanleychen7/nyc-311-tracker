@@ -19,3 +19,21 @@ models:
           - accepted_values:
               arguments:
                 values: ["Heat and hot water", "Missed trash", "Damaged tree", "Rodent"]
+
+  - name: measured_requests
+    description: >
+      The requests we measure: usable, not duplicates, and from months where
+      every request has had at least 30 days to be closed.
+    columns:
+      - name: unique_key
+        data_tests: [unique, not_null]
+      - name: on_time
+        data_tests: [not_null]
+
+  - name: district_month
+    description: Results by problem, council district and month. Feeds the trend charts.
+
+  - name: district_summary
+    description: >
+      One row per problem and council district for the latest 12 measured months,
+      compared with the city and with the same months a year earlier.
