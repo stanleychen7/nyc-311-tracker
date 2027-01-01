@@ -28,11 +28,11 @@ totals as (
         problem,
         council_district,
         sum(requests) filter (where is_current) as requests,
-        sum(closed_on_time) filter (where is_current) as closed_on_time,
+        sum(answered_on_time) filter (where is_current) as answered_on_time,
         sum(still_open) filter (where is_current) as still_open,
-        100.0 * sum(closed_on_time) filter (where is_this_year)
+        100.0 * sum(answered_on_time) filter (where is_this_year)
             / sum(requests) filter (where is_this_year) as pct_this_year,
-        100.0 * sum(closed_on_time) filter (where is_last_year)
+        100.0 * sum(answered_on_time) filter (where is_last_year)
             / sum(requests) filter (where is_last_year) as pct_last_year
     from labelled
     group by all
@@ -44,8 +44,8 @@ compared as (
 
     select
         *,
-        100.0 * closed_on_time / requests as pct_on_time,
-        100.0 * sum(closed_on_time) over (partition by problem)
+        100.0 * answered_on_time / requests as pct_on_time,
+        100.0 * sum(answered_on_time) over (partition by problem)
             / sum(requests) over (partition by problem) as city_pct_on_time
     from totals
 

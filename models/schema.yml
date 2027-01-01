@@ -4,6 +4,8 @@ sources:
     tables:
       - name: raw_requests
         description: Requests exactly as the city published them.
+      - name: raw_housing
+        description: The housing department's own record of each heat complaint.
 
 models:
   - name: clean_requests
@@ -23,7 +25,7 @@ models:
   - name: measured_requests
     description: >
       The requests we measure: usable, not duplicates, and from months where
-      every request has had at least 30 days to be closed.
+      every request has had at least 30 days to be answered.
     columns:
       - name: unique_key
         data_tests: [unique, not_null]
